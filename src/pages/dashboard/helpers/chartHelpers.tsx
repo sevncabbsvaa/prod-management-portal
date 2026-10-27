@@ -1,6 +1,6 @@
 import type { Product } from '../../../types/types'
 
-import type { CategorySlice } from '../types/chart'
+import type { CategorySlice } from '../../dashboard/partials/CategoryChart/types'
 
 const COLORS = ['#2563eb', '#1e40af', '#38bdf8', '#fbbf24', '#fb7185', '#22c55e']
 

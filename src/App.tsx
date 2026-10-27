@@ -4,7 +4,7 @@ import Layout from "./components/Layout"
 import CategoriesPage from './pages/CategoriesPage'
 import DashboardPage from './pages/dashboard/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
-import ProductsPage from './pages/ProductsPage'
+import ProductsPage from './pages/products/ProductsPage'
 
 function App() {
   return (

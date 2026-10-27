@@ -1,6 +1,5 @@
 import type { Product } from '../../../../types/types'
-
-import type { CategorySlice } from '../../types/chart'
+import type { CategorySlice } from '../CategoryChart/types'
 
 export type DashboardContentProps = {
   totalProducts: number
