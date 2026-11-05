@@ -10,3 +10,5 @@ export type Product = {
     count: number
   }
 }
+
+export type ProductInput = Pick<Product, 'title' | 'price' | 'description' | 'category' | 'image'>

@@ -1,50 +1,30 @@
-import { useEffect, useState } from 'react'
-
 import Loading from '../../components/elements/Loading/Loading'
 import { fetchCategories } from '../../api/categories'
 import { fetchProducts } from '../../api/products'
-import type { Product } from '../../types/types'
+import { useApi } from '../../hooks/useApi'
 import { isActive, isOutOfStock } from '../../utils/productHelpers'
 
 import { getCategorySlices } from './helpers/chartHelpers'
 
 import DashboardContent from './partials/DashboardContent/DashboardContent'
 
+async function fetchDashboardData() {
+  const [products, categories] = await Promise.all([fetchProducts(), fetchCategories()])
+  return { products, categoryCount: categories.length }
+}
+
 function DashboardPage() {
-  const [products, setProducts] = useState<Product[]>([])
-  const [categoryCount, setCategoryCount] = useState(0)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true)
-        setError('')
-        const [productsData, categoriesData] = await Promise.all([
-          fetchProducts(),
-          fetchCategories(),
-        ])
-        setProducts(productsData)
-        setCategoryCount(categoriesData.length)
-      } catch {
-        setError('Could not load dashboard data.')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    load()
-  }, [])
+  const { data, loading, error } = useApi(fetchDashboardData)
 
   if (loading) {
     return <Loading />
   }
 
-  if (error) {
+  if (error || !data) {
     return <p className="text-red-600">{error}</p>
   }
 
+  const { products, categoryCount } = data
   const totalProducts = products.length
   const activeProducts = products.filter(isActive).length
   const outOfStock = products.filter(isOutOfStock).length

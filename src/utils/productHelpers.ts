@@ -1,10 +1,6 @@
 import type { Product } from '../types/types'
 
 // Fake Store API has no stock — we use review count for the demo
-export function getStock(product: Product) {
-  return product.rating.count
-}
-
 export function isOutOfStock(product: Product) {
   return product.rating.count === 0
 }

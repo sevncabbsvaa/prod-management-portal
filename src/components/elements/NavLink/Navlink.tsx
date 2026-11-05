@@ -1,10 +1,6 @@
 import { NavLink } from 'react-router-dom'
 
-type NavLinkItemProps = {
-  to: string
-  label: string
-  end?: boolean
-}
+import type { NavLinkItemProps } from './types'
 
 function NavLinkItem({ to, label, end }: NavLinkItemProps) {
   return (
