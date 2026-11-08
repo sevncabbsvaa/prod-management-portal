@@ -18,3 +18,7 @@ export async function updateProduct(id: number, input: ProductInput): Promise<Pr
   const { data } = await api.put<Product>(`/products/${id}`, input)
   return data
 }
+
+export async function deleteProduct(id: number): Promise<void> {
+  await api.delete(`/products/${id}`)
+}

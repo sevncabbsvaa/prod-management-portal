@@ -37,6 +37,10 @@ function ProductsPage() {
     setPage(1)
   }
 
+  function handleProductDeleted(id: number) {
+    console.log(`Product with id ${id} has been deleted.`)
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -67,7 +71,7 @@ function ProductsPage() {
         <>
           <Table headers={['Product', 'Category', 'Price', 'Stock', 'Status', 'Actions']}>
             {pageProducts.map((product) => (
-              <ProductRow key={product.id} product={product} showActions />
+              <ProductRow key={product.id} product={product} showActions onDeleted={handleProductDeleted}/>
             ))}
           </Table>
           <Pagination totalItems={filteredProducts.length} pageSize={PAGE_SIZE} page={page} onPageChange={setPage} />

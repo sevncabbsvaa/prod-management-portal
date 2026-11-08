@@ -13,6 +13,8 @@ import { useApi } from '../../hooks/useApi'
 import { formatCategoryLabel, isOutOfStock } from '../../utils/productHelpers'
 import ProductNotFound from './partials/ProductNotFound'
 import type { Tab } from './types'
+import ConfirmDialog from '../../components/features/ConfirmDialog/ConfirmDialog'
+import { useDelete } from '../../hooks/useDelete'
 
 const TABS: Tab[] = ['Overview', 'Reviews']
 
@@ -23,6 +25,8 @@ function ProductDetailsPage() {
   const getProduct = useCallback(() => fetchProduct(id), [id])
   const { data: product, loading, error } = useApi(getProduct)
 
+  const del = useDelete(() => navigate('/products'))
+
   if (loading) {
     return <Loading />
   }
@@ -32,6 +36,7 @@ function ProductDetailsPage() {
   }
 
   const outOfStock = isOutOfStock(product)
+
 
   return (
     <div className="flex flex-col gap-4">
@@ -70,7 +75,7 @@ function ProductDetailsPage() {
             <Button variant="primary" onClick={() => navigate(`/products/${product.id}/edit`)}>
               Edit Product
             </Button>
-            <Button variant="secondary">Delete</Button>
+            <Button variant="secondary" onClick={del.open}>Delete</Button>
           </div>
         </div>
 
@@ -98,6 +103,15 @@ function ProductDetailsPage() {
           </dl>
         )}
       </Card>
+      <ConfirmDialog
+        open={del.isOpen}
+        title="Delete product"
+        message={`Are you sure you want to delete "${product.title}"? This action cannot be undone.`}
+        error={del.error}
+        loading={del.isDeleting}
+        onConfirm={() => del.confirm(product.id)}
+        onCancel={del.close}
+      />
     </div>
   )
 }
