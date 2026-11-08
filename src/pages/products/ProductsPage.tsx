@@ -11,8 +11,10 @@ import Table from '../../components/features/Table/Table'
 import ProductRow from '../../components/features/ProductRow/ProductRow'
 import Pagination from '../../components/features/Pagination/Pagination'
 import { PAGE_SIZE } from '../../utils/constants'
+import { useNavigate } from 'react-router-dom'
 
 function ProductsPage() {
+  const navigate = useNavigate()
   const { data, loading, error } = useApi(fetchProducts)
   const products = data ?? []
   const [search, setSearch] = useState('')
@@ -56,7 +58,7 @@ function ProductsPage() {
             className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-500"
           />
         </div>
-        <Button variant="primary" className="inline-flex items-center gap-2">
+        <Button variant="primary" className="inline-flex items-center gap-2" onClick={() => navigate('/add-product')}>
           <PlusIcon />
           Add Product
         </Button>

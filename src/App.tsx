@@ -7,6 +7,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import EditProductPage from './pages/editProduct/editProductPage'
 import ProductDetailsPage from './pages/productDetails/productDetailsPage'
 import ProductsPage from './pages/products/ProductsPage'
+import AddProductPage from './pages/addProduct/addProductPage'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/products/:id" element={<ProductDetailsPage />} />
           <Route path="/products/:id/edit" element={<EditProductPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/add-product" element={<AddProductPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

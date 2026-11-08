@@ -61,7 +61,6 @@ function ProductForm({ product, categories, submitLabel, onSubmit, onCancel }: P
             value={price}
             onChange={(e) => setPrice(e.target.value)}
           />
-          {/* The API has no stock or status, so these two are shown but cannot be edited */}
           <Input
             label="Stock Quantity"
             required
