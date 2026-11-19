@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { fetchCategories } from '../../api/categories'
+import { fetchCategories } from '../../api/products'
 import { fetchProduct, updateProduct } from '../../api/products'
 import Loading from '../../components/elements/Loading/Loading'
 import ProductForm from '../../components/features/ProductForm/ProductForm'

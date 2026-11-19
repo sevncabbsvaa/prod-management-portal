@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { fetchProducts } from '../../api/products'
 import Button from '../../components/elements/Button/Button'
@@ -10,14 +11,15 @@ import Card from '../../components/features/card/Card'
 import Table from '../../components/features/Table/Table'
 import ProductRow from '../../components/features/ProductRow/ProductRow'
 import Pagination from '../../components/features/Pagination/Pagination'
+import ProductFilters from '../../components/features/ProductFilters/ProductFilters'
 import { PAGE_SIZE } from '../../utils/constants'
-import { useNavigate } from 'react-router-dom'
+import { DEFAULT_FILTERS, filterProducts, getCategoryOptions, type Filters } from '../../utils/productFilters'
 
 function ProductsPage() {
   const navigate = useNavigate()
   const { data, loading, error } = useApi(fetchProducts)
   const products = data ?? []
-  const [search, setSearch] = useState('')
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [page, setPage] = useState(1)
 
   if (loading) {
@@ -28,14 +30,11 @@ function ProductsPage() {
     return <p className="text-red-600">{error}</p>
   }
 
-  const query = search.trim().toLowerCase()
-  const filteredProducts = products.filter((product) =>
-    product.title.toLowerCase().includes(query),
-  )
+  const filteredProducts = filterProducts(products, filters)
   const pageProducts = filteredProducts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-  function handleSearchChange(value: string) {
-    setSearch(value)
+  function updateFilter(key: keyof Filters, value: string) {
+    setFilters({ ...filters, [key]: value })
     setPage(1)
   }
 
@@ -52,31 +51,50 @@ function ProductsPage() {
           </span>
           <input
             type="search"
-            value={search}
-            onChange={(event) => handleSearchChange(event.target.value)}
+            value={filters.search}
+            onChange={(event) => updateFilter('search', event.target.value)}
             placeholder="Search products..."
             className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-500"
           />
         </div>
-        <Button variant="primary" className="inline-flex items-center gap-2" onClick={() => navigate('/add-product')}>
+        <Button
+          variant="primary"
+          className="inline-flex items-center gap-2"
+          onClick={() => navigate('/add-product')}
+        >
           <PlusIcon />
           Add Product
         </Button>
       </div>
+      <ProductFilters
+        filters={filters}
+        categoryOptions={getCategoryOptions(products)}
+        onChange={updateFilter}
+      />
       {products.length > 0 && filteredProducts.length === 0 ? (
         <Card>
           <p className="py-10 text-center text-sm text-slate-500">
-            No products found{search.trim() && <> for “{search.trim()}”</>}.
+            No products found{filters.search.trim() && <> for “{filters.search.trim()}”</>}.
           </p>
         </Card>
       ) : (
         <>
           <Table headers={['Product', 'Category', 'Price', 'Stock', 'Status', 'Actions']}>
             {pageProducts.map((product) => (
-              <ProductRow key={product.id} product={product} showActions onDeleted={handleProductDeleted}/>
+              <ProductRow
+                key={product.id}
+                product={product}
+                showActions
+                onDeleted={handleProductDeleted}
+              />
             ))}
           </Table>
-          <Pagination totalItems={filteredProducts.length} pageSize={PAGE_SIZE} page={page} onPageChange={setPage} />
+          <Pagination
+            totalItems={filteredProducts.length}
+            pageSize={PAGE_SIZE}
+            page={page}
+            onPageChange={setPage}
+          />
         </>
       )}
     </div>

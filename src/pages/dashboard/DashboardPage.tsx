@@ -1,6 +1,5 @@
 import Loading from '../../components/elements/Loading/Loading'
-import { fetchCategories } from '../../api/categories'
-import { fetchProducts } from '../../api/products'
+import { fetchCategories, fetchProducts } from '../../api/products'
 import { useApi } from '../../hooks/useApi'
 import { isActive, isOutOfStock } from '../../utils/productHelpers'
 

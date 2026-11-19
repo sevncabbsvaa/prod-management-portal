@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import { fetchCategories } from "../../api/categories"
+import { fetchCategories } from "../../api/categories/categories"
 import { createProduct } from "../../api/products"
 import Loading from "../../components/elements/Loading/Loading"
 import ProductForm from "../../components/features/ProductForm/ProductForm"
@@ -27,7 +27,7 @@ export default function AddProductPage() {
             </div>
 
             <ProductForm
-                categories={categories}
+                categories={categories.map((category) => category.name)}
                 submitLabel="Add Product"
                 onSubmit={async (input) => {
                     await createProduct(input)
