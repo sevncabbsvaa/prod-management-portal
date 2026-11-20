@@ -5,7 +5,7 @@
       "name": "Electronics",
       "image": "https://placehold.co/80x80/2563eb/ffffff?text=E",
       "productsCount": 82,
-      "status": "active"
+      "status": "inactive"
     },
     {
       "id": 4,
@@ -43,16 +43,16 @@
       "status": "active"
     },
     {
-      "name": "cuadbh",
-      "image": "jbdhabjsfk",
+      "name": "sa",
+      "image": "ax",
       "status": "active",
-      "id": 9
+      "id": 11
     },
     {
-      "name": "dsafdw",
-      "image": "ddfars",
-      "status": "inactive",
-      "id": 10
+      "name": "qwerty",
+      "image": "fdsgethr",
+      "status": "active",
+      "id": 12
     }
   ]
 }

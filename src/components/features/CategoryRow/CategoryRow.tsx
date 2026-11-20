@@ -25,10 +25,12 @@ function CategoryRow({ category, onEdit, onDelete }: CategoryRowProps) {
         </Tag>
       </td>
       <td className="py-3">
-        <ActionsMenu items={[
+        <ActionsMenu
+          items={[
             { label: 'Edit', onClick: () => onEdit(category) },
             { label: 'Delete', danger: true, onClick: () => onDelete(category) },
-          ]} />
+          ]}
+        />
       </td>
     </tr>
   )

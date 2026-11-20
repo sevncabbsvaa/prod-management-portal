@@ -1,5 +1,5 @@
-import Select from '../../elements/Select/Select'
-import { SORT_OPTIONS, STATUS_OPTIONS } from '../../../utils/constants'
+import Select from '../../../../components/elements/Select/Select'
+import { SORT_OPTIONS, STATUS_OPTIONS } from '../../../../utils/constants'
 
 import type { ProductFiltersProps } from './types'
 

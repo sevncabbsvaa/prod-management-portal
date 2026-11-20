@@ -1,4 +1,4 @@
-import type { Filters } from '../../../utils/productFilters'
+import type { Filters } from '../../../../utils/productFilters'
 
 export type ProductFiltersProps = {
   filters: Filters
