@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import Layout from './components/Layout'
-import CategoriesPage from './pages/CategoriesPage'
+import CategoriesPage from './pages/categories/CategoriesPage'
 import DashboardPage from './pages/dashboard/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
 import EditProductPage from './pages/editProduct/editProductPage'
@@ -20,6 +20,7 @@ function App() {
           <Route path="/products/:id/edit" element={<EditProductPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/add-product" element={<AddProductPage />} />
+          <Route path="/categories" element={<CategoriesPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

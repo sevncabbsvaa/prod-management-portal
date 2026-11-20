@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Electronics",
+      "image": "https://placehold.co/80x80/2563eb/ffffff?text=E",
+      "productsCount": 82,
+      "status": "inactive"
+    },
+    {
+      "id": 4,
+      "name": "Sports",
+      "image": "https://placehold.co/80x80/6366f1/ffffff?text=S",
+      "productsCount": 30,
+      "status": "inactive"
+    },
+    {
+      "id": 5,
+      "name": "Beauty",
+      "image": "https://placehold.co/80x80/ec4899/ffffff?text=B",
+      "productsCount": 22,
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "name": "Books",
+      "image": "https://placehold.co/80x80/0ea5e9/ffffff?text=B",
+      "productsCount": 10,
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "name": "Toys",
+      "image": "https://placehold.co/80x80/ea580c/ffffff?text=T",
+      "productsCount": 7,
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "name": "Accessories",
+      "image": "https://placehold.co/80x80/3b82f6/ffffff?text=A",
+      "productsCount": 6,
+      "status": "active"
+    },
+    {
+      "name": "sa",
+      "image": "ax",
+      "status": "active",
+      "id": 11
+    },
+    {
+      "name": "qwerty",
+      "image": "fdsgethr",
+      "status": "active",
+      "id": 12
+    }
+  ]
+}
